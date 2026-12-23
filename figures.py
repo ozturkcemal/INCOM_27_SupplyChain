@@ -131,7 +131,24 @@ def fig_responsiveness():
     return fig
 
 
-FIGURES = {"fig1_mechanism": fig_mechanism, "fig2_reporting_delay": fig_early_warning,
+def fig_summary():
+    """The headline result: what each type of information catches in time."""
+    rows = load("scenarios")
+    bars = [("Scorecard only", "base", "A", GREY), ("+ production records, 2 months late", "2 months", "B", BLUE),
+            ("+ production records, 1 month late", "base", "B", BLUE), ("+ production records, no delay", "0 months", "B", BLUE),
+            ("+ production records, 1 month late,\nand a behavior score", "base", "C", ORANGE)]
+    fig, ax = plt.subplots(figsize=(6.5, 2.9), layout="constrained")
+    for y, (name, level, which, color) in zip(range(len(bars))[::-1], bars):
+        m, h = summary(values(rows, level, which))
+        ax.barh(y, m, xerr=h, color=color, height=0.62, error_kw={"ecolor": "black", "capsize": 2, "lw": 0.8})
+        ax.text(m + h + 1.5, y, f"{m:.0f}%", va="center", fontsize=10)
+    ax.set(yticks=range(len(bars)), yticklabels=[b[0] for b in bars][::-1], xlim=(0, 80),
+           xlabel="Line stoppages spotted at least 30 days ahead (%)")
+    ax.tick_params(axis="y", length=0)
+    return fig
+
+
+FIGURES = {"fig0_summary": fig_summary, "fig1_mechanism": fig_mechanism, "fig2_reporting_delay": fig_early_warning,
            "fig3_gains": fig_gains, "fig4_responsiveness": fig_responsiveness}
 
 if __name__ == "__main__":
