@@ -56,6 +56,7 @@ def main():
             for k in "ABC":
                 row[f"false_{k}"], row[f"precision_{k}"] = col(k, "false_per_month").mean(), col(k, "precision").mean()
             wr.writerow({k: round(v, 4) if isinstance(v, float) else v for k, v in row.items()})
+    print(f"Finished. Results saved in {out}")
 
 
 if __name__ == "__main__":

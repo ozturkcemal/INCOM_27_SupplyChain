@@ -1,4 +1,5 @@
 """Scenarios from the design document, and paired summaries across replications."""
+import time
 import numpy as np
 from . import model, evaluate
 
@@ -28,12 +29,15 @@ GRID = [(f"effect {e}", f"delay {d}", {"effect_scale": e, "delay_months": d})
 
 def run(reps, config=None, scenarios=SCENARIOS):
     rows = []
-    for group, level, change in scenarios:
+    start = time.time()
+    print(f"Running {len(scenarios)} scenarios with {reps} replications each.", flush=True)
+    for i, (group, level, change) in enumerate(scenarios, 1):
         cfg = model.load_config(config, **change)
         rate = model.calibrate_sudden_rate(cfg)
         for seed in range(1, reps + 1):
             for r in evaluate.run_once(cfg, seed, rate, shuffle=group == "Placebo"):
                 rows.append({"scenario": group, "level": level, **r})
+        print(f"  scenario {i} of {len(scenarios)} done ({time.time() - start:.0f} s): {group}, {level}", flush=True)
     return rows
 
 
