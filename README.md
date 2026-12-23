@@ -24,7 +24,7 @@ A customer has 200 supplier sites and can review only 10 a month. **Which inform
 
 1. **The scorecard alone spots few problems in time:** 13%.
 2. **Production records triple that to 39%, but only if they arrive quickly.** With no delay they reach 68%. Two months late, they are worth nothing.
-3. **A behavior score adds nothing.** What matters is whether a responsive supplier *reports sooner*. If so, we spot 66% of problems at the most responsive suppliers and 13% at the least responsive.
+3. **A behavior score adds nothing, but reporting speed does matter.** When responsive suppliers report sooner and others later, we spot 66% of stoppages at the most responsive suppliers and only 13% at the least responsive.
 
 ## What it means for the paper
 
