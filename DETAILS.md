@@ -9,9 +9,9 @@ Simulation for the INCOM 2027 paper *Beyond supplier scorecards: towards an inte
 ## Main findings
 
 1. **A site can meet its targets while a stoppage builds up.** In the base case, 88% of the gradual stoppages were preceded by a month-end review, at least 30 days earlier, at which the site met both customer targets.
-2. **Production records help, if they arrive in time.** With a one-month reporting delay, adding them raises the share of stoppages flagged at least 30 days ahead from 13% to 39%. With no delay it reaches 68%. With a two-month delay the gain disappears.
-3. **A behavioral score adds nothing as an extra predictor,** in any scenario tested.
-4. **Behavior matters through timing.** If responsive suppliers also report sooner, production records flag 66% of stoppages at the most responsive third of sites and 13% at the least responsive third.
+2. **Operational and issue-handling records (set B, "production records" for short) help, if they arrive in time.** With a one-month reporting delay, adding them raises the share of stoppages flagged at least 30 days ahead from 13% to 39%. With no delay it reaches 68%. With a two-month delay there is no clear gain in the base case. The gain belongs to set B as a whole and cannot be assigned to yield or downtime alone.
+3. **A behavioral score shows no clear additional benefit,** in any scenario tested. It is one combined measure and does not test the four behavioral dimensions separately.
+4. **Behavior matters through timing.** If responsive suppliers also report sooner and leave fewer gaps, production records flag 66% of stoppages at the most responsive third of sites and 13% at the least responsive third.
 5. **Most flags are still false alarms.** About 8 of 10 monthly reviews find a site that does not stop in the next three months.
 
 ## Question
@@ -20,9 +20,9 @@ Under what conditions do production records (B) and behavioral records (C) help 
 
 | Set | Records |
 | --- | --- |
-| A | Scorecard rating, customer defects (current and six-month average), on-time delivery |
+| A | Scorecard rating (40% defects, 40% delivery, 20% audit score), customer defects (current and six-month average), on-time delivery |
 | B | A plus first-pass yield and downtime (level and change), open process changes, age of corrective actions, issue count, missing-record flag |
-| C | B plus the share of issue responses in the last 12 months that met the agreed requirements, with unrated sites marked separately |
+| C | B plus the share of issue responses in the last 12 months that met the agreed requirements, with unrated sites marked separately. It uses the full issue history, without the 10% missing records, and arrives with the same delay as B |
 
 ## Design choices
 
@@ -33,7 +33,7 @@ Stoppages are not written into the data. They emerge from capacity and stock, we
 1. An **internal disruption** starts at random. It is a problem inside the supplier's plant, such as a failing test fixture, that the customer has not yet felt.
 2. First-pass yield falls and downtime rises, so each good unit needs more test hours.
 3. When capacity falls below demand, the site ships from finished stock. The scorecard still looks normal.
-4. When stock runs out, deliveries fail and the customer line stops.
+4. When stock runs out, deliveries fail and the customer line stops. We assume no downstream stock or alternative supply.
 5. Some stoppages are sudden, with no earlier sign in any record.
 
 ![One simulated site](figures/fig1_mechanism.png)
@@ -120,7 +120,7 @@ The usable warning time is the time to stoppage, minus the reporting delay, minu
 | Responsive suppliers only recover faster | 42% | 38% | 0.2 points (-0.4 to 0.9) |
 | They also report sooner and leave fewer gaps | 13% | 66% | 0.5 points (-0.3 to 1.3) |
 
-When responsive suppliers report sooner, their problems become visible in time. The score itself still adds nothing, because the benefit has already arrived with the earlier production records. Letting the model combine the score with the production signals (`C_combined`) does not change this: the difference from B stays within one point in every scenario, with no consistent sign.
+When responsive suppliers report sooner, their problems become visible in time. The score itself still shows no clear additional benefit, because the benefit has already arrived with the earlier production records. Letting the model combine the score with the production signals (`C_combined`) does not change this: the difference from B stays within one point in every scenario, with no consistent sign.
 
 The size of the gap in Figure 4 follows from the assumed difference of up to two months in reporting. The result is what such a difference would cost, not evidence that it exists.
 
